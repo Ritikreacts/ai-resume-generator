@@ -117,3 +117,12 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+// Manual font copying for vector icons
+android {
+    sourceSets {
+        main {
+            assets.srcDirs += ['../../node_modules/react-native-vector-icons/Fonts']
+        }
+    }
+}

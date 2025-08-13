@@ -1,97 +1,268 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# AI Resume Generator
 
-# Getting Started
+A modern, AI-powered mobile application built with React Native that helps users create professional, ATS-friendly resumes using Google's Gemini AI.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## ✨ Features
 
-## Step 1: Start Metro
+- **🤖 AI-Powered Resume Generation** - Uses Google Gemini AI for professional content
+- **📱 Cross-Platform** - Built with React Native for Android and iOS
+- **🎯 Step-by-Step Wizard** - Guided resume creation process
+- **⚡ Quick Form Mode** - Fast single-page input option
+- **📄 PDF Export** - Generate and download professional PDF resumes
+- **💾 Auto-Save** - Your progress is automatically saved locally
+- **🔄 Resume Regeneration** - Generate multiple versions with AI
+- **📤 Share & Download** - Easy sharing and downloading options
+- **🌐 Offline Support** - Works without internet for basic features
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 🚀 Getting Started
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### Prerequisites
 
-```sh
-# Using npm
+- **Node.js** (v16 or higher)
+- **npm** or **yarn**
+- **React Native CLI** or **Expo CLI**
+- **Android Studio** (for Android development)
+- **Android SDK** (API level 21 or higher)
+- **Java Development Kit (JDK)** 11 or higher
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/ai-resume-generator.git
+   cd ai-resume-generator
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
+
+3. **Install Android dependencies**
+   ```bash
+   npx react-native doctor
+   ```
+
+4. **Set up environment variables**
+   ```bash
+   cp .env.example .env
+   ```
+   
+   Edit `.env` file and add your Gemini API key:
+   ```env
+   GEMINI_API_KEY=your_actual_gemini_api_key_here
+   ```
+
+### Running on Android
+
+#### Option 1: Physical Android Device
+
+1. **Enable Developer Options**
+   - Go to Settings → About Phone
+   - Tap "Build Number" 7 times
+   - Go back to Settings → Developer Options
+   - Enable "USB Debugging"
+
+2. **Connect your device**
+   ```bash
+   # Check if device is detected
+   adb devices
+   ```
+
+3. **Run the app**
+   ```bash
+   npx react-native run-android
+   ```
+
+#### Option 2: Android Emulator
+
+1. **Open Android Studio**
+   - Go to Tools → AVD Manager
+   - Create a new virtual device
+   - Start the emulator
+
+2. **Run the app**
+   ```bash
+   npx react-native run-android
+   ```
+
+### Running on iOS (macOS only)
+
+1. **Install iOS dependencies**
+   ```bash
+   cd ios && pod install && cd ..
+   ```
+
+2. **Run the app**
+   ```bash
+   npx react-native run-ios
+   ```
+
+## 🔧 Configuration
+
+### Gemini API Setup
+
+1. **Get API Key**
+   - Visit [Google AI Studio](https://makersuite.google.com/app/apikey)
+   - Create a new API key
+   - Copy the key to your `.env` file
+
+2. **Environment Variables**
+   ```env
+   GEMINI_API_KEY=your_api_key_here
+   ```
+
+### App Configuration
+
+- **Primary Color**: `#3b82f6` (Blue)
+- **Secondary Color**: `#10b981` (Green)
+- **Background**: `#fafafa` (Light Gray)
+
+## 📱 App Structure
+
+```
+src/
+├── components/          # Reusable UI components
+├── screens/            # App screens
+│   ├── HomeScreen      # Main landing page
+│   ├── WelcomeScreen   # Wizard welcome
+│   ├── NameInput       # Step 1: Name input
+│   ├── ContactInfo     # Step 2: Contact details
+│   ├── Experience      # Step 3: Work experience
+│   ├── Education       # Step 4: Education
+│   ├── Skills          # Step 5: Skills input
+│   ├── CustomSections  # Step 6: Custom sections
+│   ├── Review          # Step 7: Data review
+│   ├── ResumeForm      # Quick form mode
+│   ├── Preview         # Resume preview
+│   └── About           # App information
+├── navigation/         # Navigation configuration
+├── services/           # API and business logic
+├── storage/            # Local data persistence
+├── utils/              # Utility functions
+├── theme/              # App theming
+└── types/              # TypeScript type definitions
+```
+
+## 🛠️ Development
+
+### Available Scripts
+
+```bash
+# Start Metro bundler
 npm start
 
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+# Run on Android
 npm run android
 
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+# Run on iOS
 npm run ios
 
-# OR using Yarn
-yarn ios
+# Run tests
+npm test
+
+# Lint code
+npm run lint
+
+# Build APK (Android)
+cd android && ./gradlew assembleRelease
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Code Style
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+- **TypeScript** for type safety
+- **ESLint** for code quality
+- **Prettier** for code formatting
+- **React Native Paper** for UI components
 
-## Step 3: Modify your app
+## 📦 Dependencies
 
-Now that you have successfully run the app, let's make changes!
+### Core Dependencies
+- `react-native` - Mobile app framework
+- `react-native-paper` - Material Design components
+- `@react-navigation/native` - Navigation system
+- `@react-native-async-storage/async-storage` - Local storage
+- `react-native-vector-icons` - Icon library
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### AI & Export
+- `react-native-html-to-pdf` - PDF generation
+- `react-native-share` - File sharing
+- `react-native-fs` - File system operations
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### Development
+- `typescript` - Type safety
+- `metro` - JavaScript bundler
+- `jest` - Testing framework
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## 🚨 Troubleshooting
 
-## Congratulations! :tada:
+### Common Issues
 
-You've successfully run and modified your React Native App. :partying_face:
+1. **Metro bundler issues**
+   ```bash
+   npx react-native start --reset-cache
+   ```
 
-### Now what?
+2. **Android build errors**
+   ```bash
+   cd android && ./gradlew clean && cd ..
+   npx react-native run-android
+   ```
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+3. **iOS build errors**
+   ```bash
+   cd ios && pod deintegrate && pod install && cd ..
+   ```
 
-# Troubleshooting
+4. **API key not working**
+   - Check `.env` file exists
+   - Verify API key is correct
+   - Ensure internet connection
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### Performance Tips
 
-# Learn More
+- Use physical device for testing when possible
+- Enable Hermes JavaScript engine
+- Use release builds for performance testing
 
-To learn more about React Native, take a look at the following resources:
+## 📄 License
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👨‍💻 Developer
+
+**Developed by [Ritik Singh](https://www.linkedin.com/in/ritiksingh1/)**
+
+- LinkedIn: [@ritiksingh1](https://www.linkedin.com/in/ritiksingh1/)
+- GitHub: [@yourusername](https://github.com/yourusername)
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📞 Support
+
+If you encounter any issues or have questions:
+
+- Create an issue on GitHub
+- Check the troubleshooting section above
+- Ensure all prerequisites are met
+
+## 🔮 Future Features
+
+- [ ] Resume templates
+- [ ] Cover letter generation
+- [ ] Resume scoring
+- [ ] Job matching
+- [ ] Cloud sync
+- [ ] Multiple languages
+
+---
+
+**Made with ❤️ using React Native and Google Gemini AI**
